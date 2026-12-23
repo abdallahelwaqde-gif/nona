@@ -469,6 +469,8 @@ dialog.letter button.soft{color:#4a1228;border-color:#b8914f}
 </style>
 <style>
 /* لمسات أخيرة */
+#memories:not(.all)>:nth-child(n+7){display:none!important}
+#more{display:block;margin:0 auto 18px}
 /* خلفية ناعمة: إضاءة هادية بتتحرك ببطء */
 body{background:#14070e!important}
 #bg{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#2b0a1b 0%,#17080f 48%,#220a17 100%)}
@@ -577,6 +579,35 @@ html[data-theme=rose] #bg i{background:radial-gradient(closest-side,#ff9db880,#f
 html[data-theme=rose] :is(nav){background:#3a1c2bee!important}
 html[data-theme=rose] :is(.env,.card,.panel,#totop){background:linear-gradient(160deg,#8a3d5e,#582540)!important;border-color:#ffd0dc55}
 @media(prefers-reduced-motion:reduce){#envelope{animation:none}.rv{opacity:1;translate:0}}
+/* ===== الداخلة ===== */
+#intro{padding:40px 24px!important;gap:0!important;text-align:center;isolation:isolate}
+#intro #intro-heart{display:none}
+#intro::before{content:""!important;display:block!important;position:absolute;inset:14px;border:1px solid #d6b77a55;border-radius:22px;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px #d6b77a26,inset 0 0 90px #0008;pointer-events:none;z-index:-1;width:auto;height:auto;background:none;animation:none}
+#intro::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;pointer-events:none;width:auto;height:auto;scale:1;border:0;border-radius:0;animation:dust 7s ease-in-out infinite alternate;background:radial-gradient(2px 2px at 14% 22%,#ffe4ad,transparent),radial-gradient(3px 3px at 82% 16%,#ffc2d1aa,transparent),radial-gradient(2px 2px at 73% 70%,#ffe4ad,transparent),radial-gradient(3px 3px at 22% 78%,#ffc2d188,transparent),radial-gradient(1.5px 1.5px at 56% 9%,#fff,transparent),radial-gradient(2px 2px at 9% 52%,#fff9,transparent),radial-gradient(1.5px 1.5px at 92% 46%,#ffe4ad,transparent),radial-gradient(2px 2px at 41% 91%,#fff8,transparent),radial-gradient(ellipse 70% 45% at 50% 56%,#a22d5538,transparent)}
+@keyframes dust{from{opacity:.35}to{opacity:1;translate:0 -10px}}
+#intro .over{font-size:.95rem;color:#d6b77a;letter-spacing:0;display:flex;align-items:center;gap:12px}
+#intro .over::before,#intro .over::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#d6b77a)}
+#intro .over::after{rotate:180deg}
+#intro h1{font-family:'Amiri',serif;font-size:clamp(2.6rem,11vw,4.2rem)!important;line-height:1.55!important;margin:4px 0 0!important;padding:0 6px;background:linear-gradient(100deg,#b98d3f 0%,#fff0c4 30%,#d6b77a 50%,#fff6da 70%,#b98d3f 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;animation:up .9s .15s both,shimmer 6s linear 1s infinite}
+@keyframes shimmer{to{background-position:-220% 0}}
+#intro .date{font-size:.9rem;color:#f3dfc199;direction:ltr;letter-spacing:4px}
+#intro .over{animation:up .9s both}#intro .date{animation:up .9s .3s both}
+#intro #envelope{width:min(80vw,330px);height:210px;margin-top:84px!important;animation:up .9s .45s both,breathe 4s ease-in-out 1.4s infinite;transition:margin .8s}
+#envelope .back{background:linear-gradient(#3d0b1f,#56122c);box-shadow:0 30px 55px #000c,0 0 0 1px #d6b77a55}
+#envelope .front{background:linear-gradient(32deg,#4d0f28 0 49%,transparent 49%),linear-gradient(-32deg,#57122e 0 49%,transparent 49%),linear-gradient(#7d1c40,#6a1636);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);filter:drop-shadow(0 -1px 0 #d6b77a66)}
+#envelope .flap{background:linear-gradient(#9d2a53,#7a1b3f 70%,#69163a);filter:drop-shadow(0 3px 2px #0007)}
+#envelope .paper{height:184px;top:12px;display:flex;align-items:flex-start;justify-content:center;padding:22px 18px;font-size:1.25rem;line-height:2;background:linear-gradient(#fffaf0,#f3e3c4);box-shadow:inset 0 0 0 6px #fffaf0,inset 0 0 0 7px #c9a15a88,0 -6px 18px #0005}
+#envelope .wax{width:74px;height:74px;margin:-37px;top:56%;border-radius:47% 53% 50% 50%/52% 46% 54% 48%;background:radial-gradient(circle at 36% 30%,#ffedb8,#d3a350 48%,#8f6526 100%);box-shadow:0 7px 14px #0009,inset 0 0 0 7px #c4954599,inset 0 0 0 9px #7d571f66,inset 0 2px 8px #fff6;font-size:1.2rem;text-shadow:0 1px 0 #ffe9b0}
+#envelope.open .paper{transform:translateY(-88px)}
+#intro.opened #envelope{margin-top:118px!important}
+#intro #hint{margin-top:26px!important;font-size:1rem;color:#f3dfc1;animation:hint 2s ease-in-out 1.6s infinite}
+@keyframes hint{50%{opacity:.35}}
+#intro.opened #hint{display:none}
+#intro #enter{margin-top:26px!important;min-width:220px;min-height:52px;border-radius:40px;font-size:1.1rem}
+#intro #skip{background:transparent!important;border:1px solid #d6b77a55!important;color:#d6b77a!important;box-shadow:none!important;border-radius:30px;padding:0 18px;top:max(30px,env(safe-area-inset-top));left:30px}
+@media(max-height:700px){#intro h1{font-size:2.4rem!important}#intro .date{display:none}#intro #envelope{height:170px;margin-top:66px!important}#envelope .paper{height:146px;font-size:1.05rem;padding-top:14px}#envelope.open .paper{transform:translateY(-68px)}#intro.opened #envelope{margin-top:86px!important}#intro #hint,#intro #enter{margin-top:14px!important}}
+@media(max-height:480px){#intro .over{display:none}#intro h1{font-size:1.7rem!important}#intro #envelope{zoom:.75}}
+@media(prefers-reduced-motion:reduce){#intro *,#intro::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -893,7 +924,9 @@ const PHOTOS=[...document.querySelectorAll('#photos figure')].map(f=>({رقم:+f
 <main>
 <div id="intro">
   <div id="intro-heart" aria-hidden="true"><canvas class="hcv" aria-hidden="true"></canvas></div>
+  <p class="over">رسالة ليكي</p>
   <h1>عالمنا الصغير</h1>
+  <p class="date">11 · 12 · 2026</p>
   <button type="button" id="envelope" class="soft" aria-label="افتحي الرسالة"><span class="back"></span><span class="paper">يا Nona، عملتلك مكان صغير لينا إحنا الاتنين</span><span class="front"></span><span class="flap"></span><span class="wax">A♥N</span></button>
   <p id="hint">دوسي على الختم</p>
   <button id="enter">ادخلي عالمنا</button>
@@ -924,7 +957,7 @@ const PHOTOS=[...document.querySelectorAll('#photos figure')].map(f=>({رقم:+f
     </figure>
   </div>
 </section>
-<section id="s2"><p class="kicker">لحظات بنحب نفتكرها</p><h2>ذكرياتنا</h2><button data-add="memories">أضف ذكرى</button><div id="slider" hidden><div id="slides"></div><div class="row" style="justify-content:center"><button id="prev" class="soft">الصورة السابقة</button><button id="nxt" class="soft">الصورة التالية</button></div></div><div id="memories" class="grid"></div></section>
+<section id="s2"><p class="kicker">لحظات بنحب نفتكرها</p><h2>ذكرياتنا</h2><button data-add="memories">أضف ذكرى</button><div id="slider" hidden><div id="slides"></div><div class="row" style="justify-content:center"><button id="prev" class="soft">الصورة السابقة</button><button id="nxt" class="soft">الصورة التالية</button></div></div><button type="button" id="more" class="soft">اعرضي كل الصور</button><div id="memories" class="grid"></div></section>
 <section id="s12"><p class="kicker">كل مكان ليه حكاية</p><h2>خريطة أماكننا</h2><button data-add="places">أضف مكان</button><div id="places" class="grid"></div></section>
 <section id="s13"><p class="kicker">البدايات</p><h2>أول مرة</h2><button data-add="firsts">أضف أول مرة</button><div id="firsts" class="grid"></div></section>
 <section id="s14"><p class="kicker">واحدة واحدة</p><h2>هنعملها سوا</h2><button data-add="todo">أضف حاجة</button><div id="todo" class="grid"></div></section>
@@ -1230,7 +1263,7 @@ on('#file','onchange',async e=>{
   try{
     const d=JSON.parse(await e.target.files[0].text());
     if(!Array.isArray(d.story)||!Object.keys(FIELDS).every(k=>d[k]===undefined||Array.isArray(d[k])))throw 0;
-    db={...Object.fromEntries(Object.keys(FIELDS).map(k=>[k,[]])),...d};normalize();render();refresh();save();
+    db={...Object.fromEntries(Object.keys(FIELDS).map(k=>[k,[]])),...d};normalize();render();refresh();save();if(!d.seededExtra||!d.seededLong)setTimeout(()=>location.reload(),600);
   }catch(err){show(el('p','الملف ده مش نسخة احتياطية سليمة.'))}
   e.target.value='';
 });
@@ -1560,6 +1593,13 @@ const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,
 }),{threshold:.05});
 document.querySelectorAll('section>h2,section>.kicker,.panel,.env,.card:not(#memories .card),.chats figure').forEach(t=>{t.classList.add('rv');io.observe(t)});
 })();
+</script>
+<script>
+document.getElementById('more').onclick=e=>{
+  const all=document.getElementById('memories').classList.toggle('all');
+  e.currentTarget.textContent=all?'اعرضي أقل':'اعرضي كل الصور';
+  if(!all)document.getElementById('s2').scrollIntoView();
+};
 </script>
 <script>addEventListener('scroll',()=>document.getElementById('totop').classList.toggle('show',scrollY>400),{passive:true});</script>
 </body>
